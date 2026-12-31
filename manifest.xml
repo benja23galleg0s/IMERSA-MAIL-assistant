@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+  <Id>8f3c2a1b-4d5e-4a7b-9c8d-1e2f3a4b5c6d</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>IMERSA</ProviderName>
+  <DefaultLocale>es-ES</DefaultLocale>
+  <DisplayName DefaultValue="IMERSA Mail Assistant" />
+  <Description DefaultValue="Asistente de plantillas y borradores para Outlook Microsoft 365." />
+  <IconUrl DefaultValue="https://TU-USUARIO.github.io/imersamailassistant/assets/icons/icon-64.png" />
+  <HighResolutionIconUrl DefaultValue="https://TU-USUARIO.github.io/imersamailassistant/assets/icons/icon-128.png" />
+  <SupportUrl DefaultValue="https://TU-USUARIO.github.io/imersamailassistant/" />
+
+  <AppDomains>
+    <AppDomain>https://TU-USUARIO.github.io</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Mailbox" />
+  </Hosts>
+
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1" />
+    </Sets>
+  </Requirements>
+
+  <FormSettings>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://TU-USUARIO.github.io/imersamailassistant/index.html" />
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+
+  <Permissions>ReadWriteItem</Permissions>
+
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit" />
+  </Rule>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.3">
+        <bt:Set Name="Mailbox" />
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="imersaComposeGroup">
+                <Label resid="groupLabel" />
+                <Control xsi:type="Button" id="imersaOpenBtn">
+                  <Label resid="btnLabel" />
+                  <Supertip>
+                    <Title resid="btnLabel" />
+                    <Description resid="btnTooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="icon16" />
+                    <bt:Image size="32" resid="icon32" />
+                    <bt:Image size="80" resid="icon80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="taskpaneUrl" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="icon16" DefaultValue="https://TU-USUARIO.github.io/imersamailassistant/assets/icons/icon-16.png" />
+        <bt:Image id="icon32" DefaultValue="https://TU-USUARIO.github.io/imersamailassistant/assets/icons/icon-32.png" />
+        <bt:Image id="icon80" DefaultValue="https://TU-USUARIO.github.io/imersamailassistant/assets/icons/icon-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="taskpaneUrl" DefaultValue="https://TU-USUARIO.github.io/imersamailassistant/index.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="groupLabel" DefaultValue="IMERSA" />
+        <bt:String id="btnLabel" DefaultValue="IMERSA Mail Assistant" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="btnTooltip" DefaultValue="Abre el asistente de plantillas para preparar el borrador actual." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

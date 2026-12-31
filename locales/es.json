@@ -1,0 +1,7 @@
+{
+  "appTitle": "IMERSA Mail Assistant",
+  "composeRequiredTitle": "Abre un correo en modo redacción",
+  "composeRequiredMsg": "Para utilizar IMERSA Mail Assistant primero debes crear un correo nuevo, responder o reenviar un mensaje existente. El complemento nunca modifica correos abiertos solo en lectura.",
+  "readyTitle": "Mensaje listo en modo redacción",
+  "readyMsg": "Haz clic en el botón inferior para abrir el selector de plantillas, completar variables y preparar el borrador."
+}

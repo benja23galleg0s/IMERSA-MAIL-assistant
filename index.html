@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMERSA Mail Assistant</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <!-- Office.js oficial de Microsoft -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" type="text/javascript"></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">IM</div>
+        <div>
+          <h1 class="brand-title">IMERSA Mail Assistant</h1>
+          <p class="brand-subtitle">Preparación asistida de correos</p>
+        </div>
+      </div>
+      <span id="compose-badge" class="badge badge-neutral">Verificando...</span>
+    </header>
+
+    <main id="status-screen" class="status-screen">
+      <div id="status-card" class="card">
+        <h2 id="status-title">Iniciando complemento...</h2>
+        <p id="status-message">Comprobando el estado del mensaje en Outlook.</p>
+        <div class="status-actions">
+          <button id="btn-open-modal" class="btn btn-primary" disabled>
+            Abrir IMERSA Mail Assistant
+          </button>
+          <button id="btn-retry-context" class="btn btn-secondary hidden">
+            Volver a comprobar
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- MODAL PRINCIPAL -->
+    <div id="assistant-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-container">
+        <div class="modal-header">
+          <div class="modal-header-left">
+            <div class="brand-logo brand-logo-sm" aria-hidden="true">IM</div>
+            <div>
+              <h2 id="modal-title">IMERSA Mail Assistant</h2>
+              <span class="modal-hint">No se envía nada automáticamente. Solo se prepara el borrador.</span>
+            </div>
+          </div>
+          <button id="btn-close-modal" class="icon-btn" title="Cerrar sin modificar el correo" aria-label="Cerrar">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Columna izquierda: Selector y buscador de plantillas -->
+          <aside class="modal-sidebar">
+            <div class="form-group">
+              <label for="template-search">Buscar plantilla</label>
+              <input id="template-search" type="search" class="input" placeholder="Nombre, código o descripción..." />
+            </div>
+
+            <div class="filter-row">
+              <select id="template-category" class="select" aria-label="Filtrar por categoría">
+                <option value="ALL">Todas las categorías</option>
+              </select>
+              <button id="btn-toggle-favorites" class="btn btn-ghost btn-sm" title="Ver solo favoritas">★ Favoritas</button>
+            </div>
+
+            <div id="template-list" class="template-list" role="listbox" aria-label="Plantillas disponibles"></div>
+          </aside>
+
+          <!-- Columna derecha: Formulario, Adjuntos y Vista Previa -->
+          <section class="modal-workspace">
+            <div id="workspace-empty" class="empty-state">
+              <p>Selecciona una plantilla en la lista de la izquierda para completar sus campos y previsualizar el correo.</p>
+            </div>
+
+            <div id="workspace-content" class="hidden">
+              <div class="template-banner">
+                <div>
+                  <h3 id="selected-template-name"></h3>
+                  <p id="selected-template-desc"></p>
+                </div>
+                <button id="btn-star-template" class="icon-btn star-btn" title="Marcar como favorita">☆</button>
+              </div>
+
+              <!-- Errores de configuración o variables desconocidas -->
+              <div id="global-errors" class="alert alert-error hidden"></div>
+              <div id="global-warnings" class="alert alert-warning hidden"></div>
+
+              <!-- Destinatarios editables -->
+              <div class="section-box">
+                <h4>Destinatarios</h4>
+                <div class="recipient-mode">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="chk-merge-recipients" checked />
+                    <span>Mantener destinatarios existentes en el correo (no reemplazar)</span>
+                  </label>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label for="field-to">Para (separados por ;)</label>
+                    <input id="field-to" type="text" class="input" placeholder="correo@empresa.cl" />
+                  </div>
+                  <div class="form-group">
+                    <label for="field-cc">CC (separados por ;)</label>
+                    <input id="field-cc" type="text" class="input" placeholder="copia@empresa.cl" />
+                  </div>
+                  <div class="form-group">
+                    <label for="field-bcc">CCO (opcional)</label>
+                    <input id="field-bcc" type="text" class="input" placeholder="oculta@empresa.cl" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Formulario dinámico de variables -->
+              <div class="section-box">
+                <h4>Datos de la plantilla</h4>
+                <div id="dynamic-form" class="dynamic-form"></div>
+              </div>
+
+              <!-- Sección de archivos adjuntos -->
+              <div class="section-box">
+                <div class="section-header-inline">
+                  <h4>Archivos adjuntos</h4>
+                  <div class="provider-actions">
+                    <button id="btn-select-folder" class="btn btn-secondary btn-sm" type="button">
+                      📁 Seleccionar carpeta
+                    </button>
+                    <label class="btn btn-secondary btn-sm file-label">
+                      📎 Elegir archivos
+                      <input id="file-input-fallback" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+                <p id="folder-status" class="help-text">
+                  Los documentos nunca se suben a GitHub Pages. Se leen localmente bajo tu permiso.
+                </p>
+                <div id="attachment-rules-container"></div>
+                <div id="attachment-results" class="attachment-results"></div>
+              </div>
+
+              <!-- Vista previa del correo -->
+              <div class="section-box">
+                <h4>Vista previa del correo</h4>
+                <div id="preview-container" class="preview-box"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="modal-footer">
+          <span id="footer-feedback" class="footer-feedback"></span>
+          <div class="footer-buttons">
+            <button id="btn-cancel-modal" class="btn btn-secondary" type="button">Cancelar</button>
+            <button id="btn-insert-draft" class="btn btn-primary" type="button" disabled>
+              Insertar en borrador
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

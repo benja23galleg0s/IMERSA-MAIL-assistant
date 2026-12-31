@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "Agregue aqui sus plantillas reales de IMERSA. La plantilla DEMO sirve unicamente para validar el motor.",
+  "templates": [
+    {
+      "id": "DEMO_TECNICO_NC",
+      "name": "[DEMO] Ejemplo técnico de estructura",
+      "description": "Plantilla de prueba técnica para validar el motor de variables y búsqueda de PDF. Reemplazar por plantillas reales.",
+      "category": "Demostración",
+      "recipients": {
+        "to": [],
+        "cc": [],
+        "bcc": []
+      },
+      "subject": "[DEMO] Documento %NUMERONC% - %CLIENTE%",
+      "bodyHtml": "<p>Estimados,</p><p>Se adjunta referencia <strong>%NUMERONC%</strong> (SAP: %NUMEROSAP%) para el cliente <strong>%CLIENTE%</strong>.</p><p>Motivo: %MOTIVO%</p><p>Comentario: %COMENTARIO%</p>",
+      "variables": [
+        {
+          "name": "NUMERONC",
+          "label": "Número NC",
+          "type": "number",
+          "source": "manual",
+          "defaultValue": "",
+          "required": true,
+          "editable": true,
+          "helpText": "Ejemplo para probar búsqueda: 2803",
+          "validation": { "pattern": "^[0-9]+$", "message": "Debe ser numérico." }
+        },
+        {
+          "name": "NUMEROSAP",
+          "label": "Número SAP",
+          "type": "text",
+          "source": "manual",
+          "defaultValue": "",
+          "required": false,
+          "editable": true,
+          "helpText": "Opcional. Ejemplo: 1424"
+        },
+        {
+          "name": "CLIENTE",
+          "label": "Cliente",
+          "type": "text",
+          "source": "manual",
+          "defaultValue": "",
+          "required": true,
+          "editable": true,
+          "helpText": "Nombre del cliente."
+        },
+        {
+          "name": "MOTIVO",
+          "label": "Motivo",
+          "type": "select",
+          "source": "manual",
+          "options": ["DEVOLUCION", "ANULACION", "REFACTURACION"],
+          "defaultValue": "DEVOLUCION",
+          "required": true,
+          "editable": true
+        },
+        {
+          "name": "COMENTARIO",
+          "label": "Comentario adicional",
+          "type": "textarea",
+          "source": "manual",
+          "defaultValue": "",
+          "required": false,
+          "editable": true
+        }
+      ],
+      "attachmentRules": [
+        {
+          "id": "pdf_nc",
+          "label": "PDF de Nota de Crédito",
+          "enabledByDefault": true,
+          "extension": ".pdf",
+          "pattern": "NC %NUMERONC% N %NUMEROSAP% %CLIENTE% %MOTIVO%",
+          "searchBy": ["NUMERONC"]
+        }
+      ]
+    }
+  ]
+}

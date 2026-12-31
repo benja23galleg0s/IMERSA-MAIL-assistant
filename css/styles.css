@@ -1,0 +1,120 @@
+:root {
+  --imersa-blue: #0b4f8a;
+  --imersa-blue-dark: #083a66;
+  --imersa-blue-light: #e8f1fa;
+  --imersa-border: #d7e0ea;
+  --imersa-bg: #f4f7fa;
+  --imersa-white: #ffffff;
+  --imersa-text: #1f2937;
+  --imersa-muted: #5f6c7b;
+  --imersa-error: #b42318;
+  --imersa-error-bg: #fef3f2;
+  --imersa-warn: #9a6700;
+  --imersa-warn-bg: #fff8e6;
+  --imersa-ok: #067647;
+  --imersa-ok-bg: #ecfdf3;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 12px 32px rgba(8, 58, 102, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--imersa-text);
+  background: var(--imersa-bg);
+  height: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--imersa-blue);
+  color: var(--imersa-white);
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--imersa-white);
+  color: var(--imersa-blue);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.brand-logo-sm {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.status-screen {
+  padding: 16px;
+  flex: 1;
+}
+
+.card {
+  background: var(--imersa-white);
+  border: 1px solid var(--imersa-border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.card p {
+  margin: 0 0 14px;
+  color: var(--imersa-muted);
+  line-height: 1.45;
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
